@@ -9,7 +9,7 @@ SPV1050TTR based compact battery and power board for small, solar-energy-autonom
 
 This compact 4 Layer board uses a SPV1050TTR to charge a LiFePO4 CR123A Battery over a small Solar panel or a USB-C Port. This is used to power a ESP-32-C2, which then powers a Epaper display connected over 6 Wire SPI. This is perfect to then periodically update this epaper display with information like a Countdown timer, without having connected to power all the time, the Solar panel is enough. This board features 4 Buttons to control the Microcontroller and Ports for Programming and JTAG Debugging (Buttons and JTAG are tied to the same pins, and cant be used at the same time).
 
-This board is EMC-optimized and has static discharge Protections.
+This board is EMC-optimized and has static discharge Protections using TSV Diodes. There is a completely uninterrupted Groundplane and GND-Via Stitching around the Crystal. High Frequency signals like the Programming and SPI Lines are short and direct with no Vias.
 
 
 
