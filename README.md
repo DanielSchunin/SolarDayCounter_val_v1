@@ -3,20 +3,21 @@ SPV1050TTR based compact battery and power board for small, solar-energy-autonom
 
 ![Board Image Front](<./SolarDayCounter.png>)
 
-![Board Image Back](<./SolarDayCounter.png>)
+![Board Image Back](<./SolarDayCounter1.png>)
 
 ![Layout](<./Overview Routing.png>)
 
-This 4 Layer board uses a SPV1050TTR to charge a LiFePO4 CR123A Battery over a small Solar panel or a USB-C Port. This is used to power a ESP-32-C2, which then powers a Epaper display connected over 6 Wire SPI. This is perfect to then periodically update this epaper display with information like a Countdown timer, without having connected to power all the time, the Solar panel is enough. This board features 4 Buttons to control the Microcontroller and Ports for Programming and JTAG Debugging (Buttons and JTAG are tied to the same pins, and cant be used at the same time).
+This compact 4 Layer board uses a SPV1050TTR to charge a LiFePO4 CR123A Battery over a small Solar panel or a USB-C Port. This is used to power a ESP-32-C2, which then powers a Epaper display connected over 6 Wire SPI. This is perfect to then periodically update this epaper display with information like a Countdown timer, without having connected to power all the time, the Solar panel is enough. This board features 4 Buttons to control the Microcontroller and Ports for Programming and JTAG Debugging (Buttons and JTAG are tied to the same pins, and cant be used at the same time).
 
 This board is EMC-optimized and has static discharge Protections.
 
 
 
 ## Manufacturing
+Its a small and compact at only 54.4x18.9mm and for that reason mostly uses 0402 components wherever possible.
 This board is optimized to be partially populated by JLCPCB and then finished by hand. Common resistors and capacitors can be populated cheaply, while non-standard values like the R1-R6 configuration have large footprints to be easily hand-soldered.
 Ports, headers, R1-R6, and the inductor are meant to be hand-soldered, while it is recommended to pay the fee to let JLCPCB solder the main SPV1050TTR- and ESP-32 chip due to the small pad sizes.
-This project is optimized for JLCPCB's base profile with no upcharge options. It is a 4 Layer board, with the buildup Signal-GND-3.3V-Signal.
+This project is optimized for JLCPCB's base profile with no upcharge options. It is a 4 Layer board, with the buildup Signal-GND-3.3V-Signal. 
 
 ##Part Choices
 The SPV1050TTR is able to collect energy even in the low milliwatts, which makes it ideal for a little Desktop Solarpanel, which will only get ambient light. It also has a battery management and Voltage regulator build in, which makes it a very useful small package. 
@@ -31,6 +32,8 @@ revision connects elements directly to the battery, this could pose a risk.
 Undervolting a LiPo to 2.5 V may damage the LiPo itself, although it is unlikely to cause a fire in the product. A large warning to use the correct battery is recommended in the
 battery compartment.
 As the battery energyflow is bidiractional a simple diode cannot be used for protection. The battery holder has physical protection built in to prevent mixed-up of polarity
+
+The Resistors for the USB-C Port, that tell the upstream device to supply 5 Volts, are deliberately chosen as 0603 over 0402 to better resist static discharges. 
 
 ## Resistor Network Calculations
 
